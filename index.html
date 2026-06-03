@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1C1008">
+<title>La Cazuela · Cocina de Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,300;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1C1008;
+    --bg2: #261808;
+    --bg3: #301E0A;
+    --naranja: #E8621A;
+    --naranja-dim: rgba(232,98,26,0.15);
+    --naranja-border: rgba(232,98,26,0.35);
+    --verde: #4A7C3F;
+    --verde-dim: rgba(74,124,63,0.15);
+    --verde-border: rgba(74,124,63,0.35);
+    --amarillo: #F0B429;
+    --amarillo-dim: rgba(240,180,41,0.12);
+    --amarillo-border: rgba(240,180,41,0.3);
+    --crema: #F5EDD8;
+    --t1: #F5EDD8;
+    --t2: rgba(245,237,216,0.6);
+    --t3: rgba(245,237,216,0.28);
+    --border: rgba(245,237,216,0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --PRECIO: 100;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--t1); min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse at 0% 0%, rgba(232,98,26,0.1) 0%, transparent 50%), radial-gradient(ellipse at 100% 100%, rgba(74,124,63,0.08) 0%, transparent 40%); pointer-events: none; z-index: 0; }
+  #app { position: relative; z-index: 1; }
+
+  /* SPLASH */
+  #splash { position: fixed; inset: 0; z-index: 100; background: var(--bg); background-image: radial-gradient(ellipse at 50% 30%, rgba(232,98,26,0.12) 0%, transparent 55%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 28px; text-align: center; transition: opacity .5s ease, transform .5s ease; }
+  #splash.out { opacity: 0; transform: scale(.97); pointer-events: none; }
+  .splash-icon { font-size: 56px; margin-bottom: 14px; animation: steam 2s ease-in-out infinite; }
+  @keyframes steam { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+  .splash-name { font-family: 'Fraunces', serif; font-size: 48px; font-weight: 700; color: var(--crema); line-height: 1; margin-bottom: 4px; }
+  .splash-sub { font-family: 'Fraunces', serif; font-size: 16px; font-style: italic; font-weight: 300; color: var(--naranja); margin-bottom: 6px; }
+  .splash-loc { font-size: 12px; font-weight: 300; color: var(--t3); letter-spacing: .08em; margin-bottom: 24px; }
+  .splash-horario { background: var(--naranja-dim); border: 1px solid var(--naranja-border); border-radius: 20px; padding: 8px 18px; font-size: 12px; font-weight: 600; color: var(--naranja); margin-bottom: 28px; }
+  .splash-btn { background: var(--naranja); color: var(--crema); border: none; border-radius: 50px; font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700; padding: 16px 40px; cursor: pointer; width: 100%; max-width: 300px; transition: transform .15s, opacity .15s; margin-bottom: 10px; box-shadow: 0 8px 28px rgba(232,98,26,0.4); }
+  .splash-btn:active { transform: scale(.97); opacity: .9; }
+  .splash-note { font-size: 12px; color: var(--t3); }
+
+  /* Header */
+  .header { background: rgba(28,16,8,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 10; }
+  .h-icon { font-size: 22px; }
+  .h-name { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--crema); }
+  .h-sub { font-size: 10px; color: var(--t3); margin-top: 1px; }
+  .h-pedido { margin-left: auto; background: var(--naranja); color: var(--crema); border: none; border-radius: 20px; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; padding: 8px 16px; cursor: pointer; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: opacity .15s; }
+  .h-pedido:active { opacity: .85; }
+
+  /* Hero */
+  .hero { padding: 28px 20px 24px; border-bottom: 1px solid var(--border); text-align: center; }
+  .hero-tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--verde); background: var(--verde-dim); border: 1px solid var(--verde-border); padding: 5px 14px; border-radius: 20px; margin-bottom: 14px; }
+  .hero-title { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 700; color: var(--crema); line-height: 1.15; margin-bottom: 10px; }
+  .hero-title em { font-style: italic; color: var(--naranja); }
+  .hero-sub { font-size: 14px; font-weight: 300; color: var(--t2); line-height: 1.7; margin-bottom: 20px; max-width: 320px; margin-left: auto; margin-right: auto; }
+  .hero-info { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hi { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 10px; text-align: center; }
+  .hi-icon { font-size: 18px; margin-bottom: 4px; }
+  .hi-value { font-size: 13px; font-weight: 700; color: var(--crema); }
+  .hi-label { font-size: 10px; color: var(--t3); margin-top: 2px; }
+
+  /* Builder */
+  .builder { padding: 24px 20px 0; }
+  .builder-title { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700; color: var(--crema); margin-bottom: 6px; }
+  .builder-sub { font-size: 13px; font-weight: 300; color: var(--t2); line-height: 1.6; margin-bottom: 20px; }
+  .alerta-24 { background: rgba(192,57,43,0.12); border: 1px solid rgba(192,57,43,0.3); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 20px; font-size: 12px; font-weight: 600; color: #E74C3C; line-height: 1.5; }
+  .sec-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); margin-bottom: 10px; display: block; }
+
+  /* Día accordion */
+  .dia-item { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; overflow: hidden; transition: border-color .2s; }
+  .dia-item.has-selection { border-color: var(--naranja-border); }
+  .dia-header { padding: 16px 18px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .dia-check { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; transition: all .2s; }
+  .dia-item.has-selection .dia-check { background: var(--naranja); border-color: var(--naranja); }
+  .dia-nombre { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--crema); flex: 1; }
+  .dia-resumen-mini { font-size: 11px; color: var(--t3); flex: 2; text-align: right; line-height: 1.4; }
+  .dia-item.has-selection .dia-resumen-mini { color: var(--naranja); }
+  .dia-arrow { color: var(--t3); font-size: 14px; transition: transform .25s; flex-shrink: 0; }
+  .dia-item.open .dia-arrow { transform: rotate(180deg); }
+
+  .dia-body { max-height: 0; overflow: hidden; transition: max-height .4s ease, opacity .3s ease; opacity: 0; }
+  .dia-item.open .dia-body { max-height: 800px; opacity: 1; }
+  .dia-body-inner { border-top: 1px solid var(--border); padding: 16px 18px 18px; }
+
+  /* Opción rows */
+  .opcion-group { margin-bottom: 16px; }
+  .opcion-group-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .opciones-row { display: flex; flex-direction: column; gap: 7px; }
+  .op-btn { padding: 11px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg3); color: var(--t2); font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 500; cursor: pointer; text-align: left; transition: all .2s; display: flex; align-items: center; gap: 10px; }
+  .op-btn .op-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--border); flex-shrink: 0; transition: all .2s; }
+  .op-btn.selected { background: var(--naranja-dim); border-color: var(--naranja-border); color: var(--crema); }
+  .op-btn.selected .op-dot { background: var(--naranja); border-color: var(--naranja); }
+  .op-btn.selected-verde { background: var(--verde-dim); border-color: var(--verde-border); color: var(--crema); }
+  .op-btn.selected-verde .op-dot { background: var(--verde); border-color: var(--verde); }
+  .op-btn.selected-amarillo { background: var(--amarillo-dim); border-color: var(--amarillo-border); color: var(--crema); }
+  .op-btn.selected-amarillo .op-dot { background: var(--amarillo); border-color: var(--amarillo); }
+
+  /* Ensalada alternativa dentro del día */
+  .ensalada-alt { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 14px; }
+  .ensalada-toggle { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; transition: all .2s; margin-bottom: 10px; }
+  .ensalada-toggle.active { background: var(--verde-dim); border-color: var(--verde-border); }
+  .et-switch { width: 36px; height: 20px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); position: relative; flex-shrink: 0; transition: background .2s; }
+  .ensalada-toggle.active .et-switch { background: var(--verde); border-color: var(--verde); }
+  .et-thumb { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--t3); transition: transform .2s; }
+  .ensalada-toggle.active .et-thumb { transform: translateX(16px); background: var(--crema); }
+  .et-info { flex: 1; }
+  .et-text { font-size: 13px; font-weight: 600; color: var(--t1); }
+  .et-sub { font-size: 11px; color: var(--t3); margin-top: 1px; }
+
+  .ensalada-detail { display: none; background: var(--bg3); border: 1px solid var(--verde-border); border-radius: var(--radius-sm); padding: 14px; }
+  .ensalada-detail.visible { display: block; }
+  .proteina-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
+  .prot-btn { padding: 8px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg2); color: var(--t2); font-size: 12px; font-weight: 600; cursor: pointer; transition: all .2s; }
+  .prot-btn.selected { background: var(--verde-dim); border-color: var(--verde-border); color: var(--crema); }
+  .ing-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 6px; }
+  .ing-chip { font-size: 11px; font-weight: 500; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg2); color: var(--t2); cursor: pointer; transition: all .2s; }
+  .ing-chip.selected { background: var(--verde-dim); border-color: var(--verde-border); color: var(--crema); }
+  .ing-chip.disabled { opacity: .3; cursor: default; }
+  .ing-hint { font-size: 10px; color: var(--t3); }
+
+  /* Resumen */
+  .resumen { background: var(--bg2); border: 1px solid var(--naranja-border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; display: none; }
+  .resumen.visible { display: block; }
+  .resumen-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--crema); margin-bottom: 12px; }
+  .resumen-dia { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .resumen-dia:last-of-type { border-bottom: none; margin-bottom: 0; }
+  .rd-nombre { font-size: 12px; font-weight: 700; color: var(--naranja); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+  .rd-items { font-size: 13px; color: var(--t2); line-height: 1.7; }
+  .total-block { background: var(--naranja-dim); border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .total-label { font-size: 12px; font-weight: 700; color: var(--t2); }
+  .total-num { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 700; color: var(--naranja); }
+  .total-nota { font-size: 11px; color: var(--t3); margin-top: 8px; line-height: 1.5; }
+
+  /* Contacto */
+  .form-input { width: 100%; background: var(--bg2); border: 1px solid var(--border); color: var(--t1); padding: 13px 16px; font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 300; border-radius: var(--radius-sm); outline: none; transition: border-color .2s; -webkit-appearance: none; margin-bottom: 10px; }
+  .form-input:focus { border-color: var(--naranja-border); }
+  .form-input::placeholder { color: var(--t3); }
+
+  .btn-enviar { display: block; width: 100%; background: var(--naranja); color: var(--crema); border: none; border-radius: 50px; font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700; padding: 16px; cursor: pointer; box-shadow: 0 8px 24px rgba(232,98,26,0.4); transition: opacity .15s; margin-bottom: 10px; }
+  .btn-enviar:active { opacity: .85; }
+  .btn-nota { font-size: 11px; color: var(--t3); text-align: center; line-height: 1.5; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { animation: fadeUp .4s ease forwards; }
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-icon">🫕</div>
+  <div class="splash-name">La Cazuela</div>
+  <div class="splash-sub">Cocina de Casa</div>
+  <div class="splash-loc">Guadalajara · Comida a domicilio</div>
+  <div class="splash-horario">🕙 Lunes a viernes · Entrega 1:00–2:00 pm</div>
+  <button class="splash-btn" onclick="startApp()">Ver menú de la semana 🍽️</button>
+  <div class="splash-note">Pedidos con mínimo 24 hrs de anticipación</div>
+</div>
+
+<div id="app">
+
+  <div class="header">
+    <div class="h-icon">🫕</div>
+    <div>
+      <div class="h-name">La Cazuela</div>
+      <div class="h-sub">Cocina de Casa · Guadalajara</div>
+    </div>
+    <a href="#pedido" class="h-pedido">Hacer pedido</a>
+  </div>
+
+  <div class="hero fade-in">
+    <div class="hero-tag">🌿 Comida de casa · Sin conservadores</div>
+    <div class="hero-title">El sabor de casa,<br>en tu <em>puerta</em></div>
+    <div class="hero-sub">Menú semanal hecho con ingredientes frescos. Cada día tiene sus opciones — tú eliges lo que quieres.</div>
+    <div class="hero-info">
+      <div class="hi"><div class="hi-icon">📅</div><div class="hi-value">Lun – Vie</div><div class="hi-label">Días disponibles</div></div>
+      <div class="hi"><div class="hi-icon">⏰</div><div class="hi-value">24 hrs antes</div><div class="hi-label">Tiempo mínimo</div></div>
+      <div class="hi"><div class="hi-icon">💰</div><div class="hi-value">$100 / día</div><div class="hi-label">Precio fijo</div></div>
+      <div class="hi"><div class="hi-icon">🚗</div><div class="hi-value">Didi Food</div><div class="hi-label">Costo de envío aparte</div></div>
+    </div>
+  </div>
+
+  <div class="builder" id="pedido">
+    <div class="builder-title">🍽️ Arma tu menú</div>
+    <div class="builder-sub">Abre cada día, elige tus opciones. Cada día puede tener platillos diferentes.</div>
+    <div class="alerta-24">⚠️ Pedidos con <strong>mínimo 24 horas de anticipación</strong>. Para comer el martes, pide antes del lunes a las 2 pm.</div>
+
+    <!-- DÍAS -->
+    <div id="dias-container"></div>
+
+    <!-- Personas -->
+    <div style="margin-bottom:16px;">
+      <label class="sec-label">👥 ¿Para cuántas personas?</label>
+      <input class="form-input" type="number" id="personas-input" min="1" max="50" value="1" placeholder="Número de personas" style="margin-bottom:0;" oninput="actualizarResumen()">
+    </div>
+
+    <!-- Resumen -->
+    <div class="resumen" id="resumen">
+      <div class="resumen-title">📋 Resumen de tu pedido</div>
+      <div id="resumen-dias"></div>
+      <div class="total-block">
+        <div>
+          <div class="total-label">TOTAL A PAGAR</div>
+          <div style="font-size:11px;color:var(--t3);margin-top:3px;" id="total-detalle"></div>
+          <div class="total-nota">🚗 Envío por Didi Food · se agrega al momento</div>
+        </div>
+        <div class="total-num" id="total-num">$0</div>
+      </div>
+    </div>
+
+    <!-- Contacto -->
+    <div style="margin-bottom:16px;">
+      <label class="sec-label">Tus datos</label>
+      <input class="form-input" type="text" id="c-nombre" placeholder="Tu nombre">
+      <input class="form-input" type="tel" id="c-tel" placeholder="Tu WhatsApp">
+      <input class="form-input" type="text" id="c-direccion" placeholder="Dirección de entrega">
+      <input class="form-input" type="text" id="c-instrucciones" placeholder="Instrucciones de entrega · Ej. Tocar timbre, dejar con vecino, 2do piso...">
+    </div>
+
+    <!-- Pago -->
+    <div style="margin-bottom:16px;">
+      <label class="sec-label">💳 Forma de pago</label>
+      <div style="background:var(--amarillo-dim);border:1px solid var(--amarillo-border);border-radius:var(--radius-sm);padding:14px 16px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:22px;">🏦</span>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--crema);">Transferencia bancaria anticipada</div>
+          <div style="font-size:11px;color:var(--t2);margin-top:2px;">⚠️ El pedido se confirma hasta recibir el pago. Te enviamos los datos por WhatsApp.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Preferencias -->
+    <div style="margin-bottom:16px;">
+      <label class="sec-label">💬 Preferencias, antojos o sugerencias</label>
+      <input class="form-input" type="text" id="c-preferencias" placeholder="Ej. Me encantaría ver pozole, no me gusta el picante, quisiera más opciones vegetarianas...">
+      <div style="font-size:11px;color:var(--t3);margin-top:-6px;line-height:1.5;">Nos ayuda a mejorar el menú cada semana 🙌</div>
+    </div>
+
+    <button class="btn-enviar" onclick="enviarPedido()">Enviar pedido por WhatsApp 🍽️</button>
+    <div class="btn-nota">Te confirmamos disponibilidad y datos de pago en menos de 1 hora 🕐</div>
+  </div>
+
+  <!-- PANTALLA DE CONFIRMACIÓN -->
+  <div id="confirmacion" style="display:none;position:fixed;inset:0;z-index:200;background:var(--bg);background-image:radial-gradient(ellipse at 50% 30%, rgba(232,98,26,0.15) 0%, transparent 55%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;">
+    <div style="font-size:56px;margin-bottom:16px;animation:steam 2s ease-in-out infinite;">🫕</div>
+    <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:700;color:var(--crema);margin-bottom:8px;">¡Pedido enviado!</div>
+    <div style="font-family:'Fraunces',serif;font-size:18px;font-style:italic;color:var(--naranja);margin-bottom:16px;">Gracias por tu confianza</div>
+    <div style="font-size:14px;font-weight:300;color:var(--t2);line-height:1.7;margin-bottom:10px;max-width:300px;">Te enviamos los datos de transferencia por WhatsApp. <strong style="color:var(--crema);">Tu pedido se confirma al recibir el pago.</strong></div>
+    <div style="background:var(--naranja-dim);border:1px solid var(--naranja-border);border-radius:var(--radius-sm);padding:12px 16px;font-size:12px;color:var(--naranja);font-weight:600;margin-bottom:28px;max-width:300px;line-height:1.5;">📲 Revisa tu WhatsApp — ahí te enviamos los datos para transferir y confirmar tu pedido.</div>
+    <button onclick="nuevosPedido()" style="background:var(--naranja);color:var(--crema);border:none;border-radius:50px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;padding:14px 32px;cursor:pointer;box-shadow:0 8px 24px rgba(232,98,26,0.4);">Hacer otro pedido</button>
+  </div>
+
+  <div style="padding:28px 20px 40px;border-top:1px solid var(--border);margin-top:28px;text-align:center;">
+    <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--crema);margin-bottom:4px;">🫕 La Cazuela</div>
+    <div style="font-size:12px;color:var(--t3);margin-bottom:16px;">Comida de casa · Guadalajara</div>
+    <a href="https://wa.me/523312345678" target="_blank" style="display:inline-block;background:var(--naranja);color:var(--crema);border-radius:50px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;padding:12px 28px;text-decoration:none;">Escribirnos por WhatsApp</a>
+  </div>
+
+</div>
+
+<script>
+var PRECIO = 100;
+
+function getPersonas() {
+  var val = parseInt(document.getElementById('personas-input').value) || 1;
+  return val < 1 ? 1 : val;
+}
+
+// ── MENÚ DE LA SEMANA ── edita aquí cada semana ──
+var MENU = {
+  'Lunes': {
+    sopa:       ['🍚 Arroz rojo', '🍝 Fideo'],
+    fuerte:     ['🍗 Pollo en mole', '🥩 Carne con chile'],
+    guarnicion: ['🫘 Frijoles', '🥦 Verduras salteadas']
+  },
+  'Martes': {
+    sopa:       ['🍝 Pasta al burro', '🍲 Consomé de pollo con verduras'],
+    fuerte:     ['🍗 Pollo en salsa de champiñón', '🥩 Carne con papas en salsa verde'],
+    guarnicion: ['🥔 Puré de papa', '🥗 Ensalada verde']
+  },
+  'Miércoles': {
+    sopa:       ['🍝 Espaguetti', '🍚 Arroz blanco'],
+    fuerte:     ['🍖 Albóndigas a la boloñesa', '🍗 Pollo asado'],
+    guarnicion: ['🥗 Ensalada verde', '🫑 Calabacitas rellenas']
+  },
+  'Jueves': {
+    sopa:       ['🫘 Lentejas', '🍝 Pasta'],
+    fuerte:     ['🍗 Fajitas de pollo', '🥩 Arrachera'],
+    guarnicion: ['🍅 Ensalada caprese', '🫛 Ejotes']
+  },
+  'Viernes': {
+    sopa:       ['🫔 Sopa de tortilla', '🍝 Seca de fideo'],
+    fuerte:     ['🍗 Pollo en salsa', '🥩 Carne con chile'],
+    guarnicion: ['🫘 Frijoles', '🥑 Guacamole']
+  }
+};
+
+var INGREDIENTES_ENSALADA = ['🍍 Piña','🍝 Pasta','🥕 Zanahoria','🥒 Pepino','🍅 Jitomate','🫑 Pimiento','🧅 Cebolla morada','🥑 Aguacate'];
+var PROTEINAS_ENSALADA = ['🧀 Panela','🍗 Pollo a la plancha','🐟 Atún'];
+
+// Estado del pedido
+var selecciones = {};
+Object.keys(MENU).forEach(function(dia) {
+  selecciones[dia] = { sopa: '', fuerte: '', guarnicion: '', ensalada: false, proteina: '', ingredientes: [] };
+});
+
+// Construir acordeón
+function buildDias() {
+  var container = document.getElementById('dias-container');
+  Object.keys(MENU).forEach(function(dia) {
+    var m = MENU[dia];
+    var id = dia.replace(/é/g,'e').replace(/i/g,'i');
+    container.innerHTML += '<div class="dia-item" id="item-'+dia+'">'
+      + '<div class="dia-header" onclick="toggleDia(\''+dia+'\')">'
+      + '  <div class="dia-check" id="check-'+dia+'"></div>'
+      + '  <div class="dia-nombre">'+dia+'</div>'
+      + '  <div class="dia-resumen-mini" id="mini-'+dia+'">Toca para elegir</div>'
+      + '  <div class="dia-arrow">▾</div>'
+      + '</div>'
+      + '<div class="dia-body" id="body-'+dia+'">'
+      + '  <div class="dia-body-inner">'
+      + buildGrupo(dia, 'sopa', '🍜 Sopa', m.sopa)
+      + buildGrupo(dia, 'fuerte', '🍖 Plato fuerte', m.fuerte)
+      + buildGrupo(dia, 'guarnicion', '🥗 Guarnición', m.guarnicion)
+      + buildEnsalada(dia)
+      + '  </div>'
+      + '</div>'
+      + '</div>';
+  });
+}
+
+function buildGrupo(dia, tipo, label, opciones) {
+  var html = '<div class="opcion-group"><div class="opcion-group-label">'+label+'</div><div class="opciones-row">';
+  var color = tipo === 'sopa' ? 'amarillo' : tipo === 'fuerte' ? '' : 'verde';
+  opciones.forEach(function(op) {
+    var selClass = color ? 'selected-'+color : 'selected';
+    html += '<button class="op-btn" onclick="selectOp(this,\''+dia+'\',\''+tipo+'\',\''+op.replace(/'/g,"\\'")+'\')">'
+      + '<div class="op-dot"></div>'
+      + op
+      + '</button>';
+  });
+  html += '</div></div>';
+  return html;
+}
+
+function buildEnsalada(dia) {
+  var prots = PROTEINAS_ENSALADA.map(function(p) {
+    return '<button class="prot-btn" onclick="selectProteina(this,\''+dia+'\',\''+p.replace(/'/g,"\\'")+'\')">'+ p +'</button>';
+  }).join('');
+  var ings = INGREDIENTES_ENSALADA.map(function(i) {
+    return '<div class="ing-chip" onclick="toggleIng(this,\''+dia+'\',\''+i.replace(/'/g,"\\'")+'\')">'+ i +'</div>';
+  }).join('');
+  return '<div class="ensalada-alt">'
+    + '<div style="font-size:11px;color:var(--verde);font-weight:600;margin-bottom:8px;">🥗 ¿Prefieres ensalada en lugar del menú?</div>'
+    + '<div class="ensalada-toggle" id="etoggle-'+dia+'" onclick="toggleEnsalada(\''+dia+'\')">'
+    + '  <div class="et-switch"><div class="et-thumb"></div></div>'
+    + '  <div class="et-info"><div class="et-text">Prefiero ensalada con proteína</div><div class="et-sub">En lugar del plato fuerte y guarnición</div></div>'
+    + '</div>'
+    + '<div class="ensalada-detail" id="edetail-'+dia+'">'
+    + '  <div class="sec-label" style="margin-bottom:8px;">Proteína</div>'
+    + '  <div class="proteina-row">'+prots+'</div>'
+    + '  <div class="sec-label" style="margin-bottom:8px;">Hasta 3 ingredientes extra</div>'
+    + '  <div class="ing-chips" id="ingchips-'+dia+'">'+ings+'</div>'
+    + '  <div class="ing-hint" id="inghint-'+dia+'">0 / 3 seleccionados</div>'
+    + '</div>'
+    + '</div>';
+}
+
+function toggleDia(dia) {
+  var item = document.getElementById('item-'+dia);
+  var body = document.getElementById('body-'+dia);
+  var isOpen = item.classList.contains('open');
+  // cierra todos
+  document.querySelectorAll('.dia-item').forEach(function(i) { i.classList.remove('open'); });
+  if (!isOpen) { item.classList.add('open'); setTimeout(function(){ item.scrollIntoView({behavior:'smooth',block:'nearest'}); }, 200); }
+}
+
+function selectOp(btn, dia, tipo, valor) {
+  // Si ensalada activa y tipo es fuerte o guarnicion, desactivar ensalada primero
+  if (selecciones[dia].ensalada && (tipo === 'fuerte' || tipo === 'guarnicion')) {
+    desactivarEnsalada(dia);
+  }
+  var parent = btn.closest('.opciones-row');
+  parent.querySelectorAll('.op-btn').forEach(function(b) { b.classList.remove('selected','selected-verde','selected-amarillo'); });
+  var color = tipo === 'sopa' ? 'selected-amarillo' : tipo === 'guarnicion' ? 'selected-verde' : 'selected';
+  btn.classList.add(color);
+  selecciones[dia][tipo] = valor;
+  actualizarDia(dia);
+}
+
+function toggleEnsalada(dia) {
+  var toggle = document.getElementById('etoggle-'+dia);
+  var detail = document.getElementById('edetail-'+dia);
+  var activo = !selecciones[dia].ensalada;
+  selecciones[dia].ensalada = activo;
+  if (activo) {
+    toggle.classList.add('active');
+    detail.classList.add('visible');
+    // limpiar fuerte y guarnicion
+    selecciones[dia].fuerte = '';
+    selecciones[dia].guarnicion = '';
+    var item = document.getElementById('item-'+dia);
+    item.querySelectorAll('.op-btn').forEach(function(b) { b.classList.remove('selected','selected-verde','selected-amarillo'); });
+  } else {
+    desactivarEnsalada(dia);
+  }
+  actualizarDia(dia);
+}
+
+function desactivarEnsalada(dia) {
+  selecciones[dia].ensalada = false;
+  selecciones[dia].proteina = '';
+  selecciones[dia].ingredientes = [];
+  var toggle = document.getElementById('etoggle-'+dia);
+  var detail = document.getElementById('edetail-'+dia);
+  toggle.classList.remove('active');
+  detail.classList.remove('visible');
+  document.querySelectorAll('#edetail-'+dia+' .prot-btn').forEach(function(b){ b.classList.remove('selected'); });
+  document.querySelectorAll('#ingchips-'+dia+' .ing-chip').forEach(function(c){ c.classList.remove('selected','disabled'); });
+  document.getElementById('inghint-'+dia).textContent = '0 / 3 seleccionados';
+}
+
+function selectProteina(btn, dia, nombre) {
+  document.querySelectorAll('#edetail-'+dia+' .prot-btn').forEach(function(b){ b.classList.remove('selected'); });
+  btn.classList.add('selected');
+  selecciones[dia].proteina = nombre;
+  actualizarDia(dia);
+}
+
+function toggleIng(chip, dia, nombre) {
+  if (chip.classList.contains('disabled')) return;
+  var isSelected = chip.classList.contains('selected');
+  if (isSelected) {
+    chip.classList.remove('selected');
+    selecciones[dia].ingredientes = selecciones[dia].ingredientes.filter(function(i){ return i !== nombre; });
+  } else {
+    if (selecciones[dia].ingredientes.length >= 3) return;
+    chip.classList.add('selected');
+    selecciones[dia].ingredientes.push(nombre);
+  }
+  var count = selecciones[dia].ingredientes.length;
+  document.getElementById('inghint-'+dia).textContent = count + ' / 3 seleccionados';
+  document.querySelectorAll('#ingchips-'+dia+' .ing-chip').forEach(function(c){
+    if (!c.classList.contains('selected')) {
+      if (count >= 3) c.classList.add('disabled'); else c.classList.remove('disabled');
+    }
+  });
+  actualizarDia(dia);
+}
+
+function actualizarDia(dia) {
+  var s = selecciones[dia];
+  var item = document.getElementById('item-'+dia);
+  var mini = document.getElementById('mini-'+dia);
+  var check = document.getElementById('check-'+dia);
+  var tieneAlgo = s.sopa || s.fuerte || s.guarnicion || s.ensalada;
+
+  if (tieneAlgo) {
+    item.classList.add('has-selection');
+    check.textContent = '✓';
+    var partes = [];
+    if (s.sopa) partes.push(s.sopa.replace(/^[^\s]+ /,''));
+    if (s.ensalada) {
+      partes.push('Ensalada' + (s.proteina ? ' · '+s.proteina.replace(/^[^\s]+ /,'') : ''));
+    } else {
+      if (s.fuerte) partes.push(s.fuerte.replace(/^[^\s]+ /,''));
+    }
+    mini.textContent = partes.join(' · ');
+  } else {
+    item.classList.remove('has-selection');
+    check.textContent = '';
+    mini.textContent = 'Toca para elegir';
+  }
+  actualizarResumen();
+}
+
+function actualizarResumen() {
+  var diasConPedido = Object.keys(selecciones).filter(function(d){
+    var s = selecciones[d];
+    return s.sopa || s.fuerte || s.guarnicion || s.ensalada;
+  });
+
+  if (diasConPedido.length === 0) {
+    document.getElementById('resumen').classList.remove('visible');
+    return;
+  }
+
+  var html = '';
+  diasConPedido.forEach(function(dia) {
+    var s = selecciones[dia];
+    html += '<div class="resumen-dia"><div class="rd-nombre">'+dia+'</div><div class="rd-items">';
+    if (s.sopa) html += '🍜 '+s.sopa+'<br>';
+    if (s.ensalada) {
+      html += '🥗 Ensalada';
+      if (s.proteina) html += ' · '+s.proteina;
+      if (s.ingredientes.length > 0) html += ' · '+s.ingredientes.join(', ');
+      html += '<br>';
+    } else {
+      if (s.fuerte) html += '🍖 '+s.fuerte+'<br>';
+      if (s.guarnicion) html += '🥗 '+s.guarnicion+'<br>';
+    }
+    html += '</div></div>';
+  });
+
+  document.getElementById('resumen-dias').innerHTML = html;
+  var personas = getPersonas();
+  var total = diasConPedido.length * PRECIO * personas;
+  document.getElementById('total-num').textContent = '$' + total;
+  document.getElementById('total-detalle').textContent = diasConPedido.length + ' día' + (diasConPedido.length > 1 ? 's' : '') + ' × ' + personas + ' persona' + (personas > 1 ? 's' : '') + ' × $' + PRECIO;
+  document.getElementById('resumen').classList.add('visible');
+}
+
+function enviarPedido() {
+  var nombre = document.getElementById('c-nombre').value || 'Sin nombre';
+  var tel = document.getElementById('c-tel').value || 'Sin teléfono';
+  var direccion = document.getElementById('c-direccion').value || 'Sin dirección';
+  var instrucciones = document.getElementById('c-instrucciones').value || '';
+  var preferencias = document.getElementById('c-preferencias').value || '';
+  var personas = getPersonas();
+
+  var diasConPedido = Object.keys(selecciones).filter(function(d){
+    var s = selecciones[d];
+    return s.sopa || s.fuerte || s.guarnicion || s.ensalada;
+  });
+
+  if (diasConPedido.length === 0) { alert('Por favor elige al menos un día y sus opciones.'); return; }
+
+  var msg = '🫕 Pedido La Cazuela\n\n';
+  diasConPedido.forEach(function(dia) {
+    var s = selecciones[dia];
+    msg += '📅 '+dia+':\n';
+    if (s.sopa) msg += '   Sopa: '+s.sopa+'\n';
+    if (s.ensalada) {
+      msg += '   Ensalada'+(s.proteina ? ' · '+s.proteina : '')+(s.ingredientes.length>0 ? ' · '+s.ingredientes.join(', ') : '')+'\n';
+    } else {
+      if (s.fuerte) msg += '   Plato: '+s.fuerte+'\n';
+      if (s.guarnicion) msg += '   Guarnición: '+s.guarnicion+'\n';
+    }
+    msg += '\n';
+  });
+
+  msg += '👥 Personas: '+personas+'\n'
+    + (preferencias ? '💬 Preferencias: '+preferencias+'\n' : '')
+    + '\n💰 TOTAL: $'+(diasConPedido.length*PRECIO*personas)
+    + ' ('+diasConPedido.length+' día'+(diasConPedido.length>1?'s':'')+' × '+personas+' persona'+(personas>1?'s':'')+' × $'+PRECIO+')\n'
+    + '💳 Pago: Transferencia SPEI\n'
+    + '🚗 Envío: por Didi Food\n\n'
+    + '— DATOS —\n'
+    + 'Nombre: '+nombre+'\n'
+    + 'WhatsApp: '+tel+'\n'
+    + 'Dirección: '+direccion+'\n'
+    + (instrucciones ? 'Instrucciones: '+instrucciones : '');
+
+  window.open('https://wa.me/523312345678?text='+encodeURIComponent(msg), '_blank');
+
+  setTimeout(function() {
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('confirmacion').style.display = 'flex';
+  }, 800);
+}
+
+function nuevosPedido() {
+  document.getElementById('confirmacion').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  Object.keys(selecciones).forEach(function(dia) {
+    selecciones[dia] = { sopa:'', fuerte:'', guarnicion:'', ensalada:false, proteina:'', ingredientes:[] };
+    var item = document.getElementById('item-'+dia);
+    if (item) {
+      item.classList.remove('has-selection','open');
+      document.getElementById('check-'+dia).textContent = '';
+      document.getElementById('mini-'+dia).textContent = 'Toca para elegir';
+      item.querySelectorAll('.op-btn').forEach(function(b){ b.classList.remove('selected','selected-verde','selected-amarillo'); });
+      desactivarEnsalada(dia);
+    }
+  });
+  document.getElementById('resumen').classList.remove('visible');
+  document.getElementById('personas-input').value = 1;
+  document.getElementById('c-nombre').value = '';
+  document.getElementById('c-tel').value = '';
+  document.getElementById('c-direccion').value = '';
+  document.getElementById('c-instrucciones').value = '';
+  document.getElementById('c-preferencias').value = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startApp() {
+  document.getElementById('splash').classList.add('out');
+  setTimeout(function(){ document.getElementById('splash').style.display='none'; }, 500);
+}
+
+buildDias();
+</script>
+</body>
+</html>
